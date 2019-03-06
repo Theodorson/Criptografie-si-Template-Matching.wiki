@@ -9,11 +9,13 @@ Heighth-ul este al 22 lea octet din header.
 
 Functia Header_im primeste ca parametru calea imaginii si returneaza un vector de tip unsigned
 char de 54 de octeti, acesta fiind header-ul imaginii.
+
 Functia incarcare_im primeste ca parametru calea imaginii. Se deschide imaginea, se apeleaza
 functia dimensiuni_imagine pentru a cunoaste dimensiunile imaginii, se aloca dinamic un vector de tip
 unsigned char de dimensiune 3*W*H-1, se sare peste cei 54 de octeti din header, se calculeaza
 padding-ul, se incepe parcurgerea si atribuirea valorilor in vector tinandu-se cont de numarul octetilor
 de padding. La sfarsitul functiei se returneaza vectorul cu continutul imaginii fara octetii de padding.
+
 Functia salvare_mem_ext primeste ca parametrii calea imaginii si numerele W (Width) si H
 (Height) .Se apeleaza functia incarcare_im, care returneaza un vector cu continutul imaginii, se apeleaza
 functia Header_im care returneaza header-ul imaginii, se deschide o imagine pe nume copie.bmp si
