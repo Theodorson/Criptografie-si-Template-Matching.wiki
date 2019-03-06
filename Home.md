@@ -25,7 +25,11 @@ dinamici.
 
 Functia creare_fisier primeste ca parametrii calea imaginii initiale, calea imaginii criptate,
 numerele W si H (Width si Height) si vectorul de tip unsigned char. Aceasta functie este la fel ca cea de
-salvare in memoria externa doar ca lucreaza cu vectorului pixeli, astfel creandu-se imaginea criptata sau 
+salvare in memoria externa doar ca lucreaza cu vectorului pixeli, astfel creandu-se imaginea criptata sau
+cea decriptata. Vectorului header preia vectorul returnat de functia Header_im. Se scriu cei 54 de octeti
+ai header-ului, se scrie continutul din vectorul pixeli, tinandu-se cont de padding, dupa care la final se
+elibereaza memoria header-ului si se inchid fisierele.
+
 Functia alg_criptare primeste ca parametrii calea imaginii initiale, calea fisierului unde se afla
 cheia secreta, calea imaginii criptate, numerele W si H (Width si Height).In aceasta functie se foloseste
 uniunea octeti care ajuta la despartirea unui unsigned int in octeti, pentru a putea indeplini regula de
