@@ -1,10 +1,12 @@
 CRIPTOGRAFIE
+
 Functia generator_ XORSHIFT32 primeste ca parametrii un intreg fara semn x, care reprezinta
 primul numar din cheia secreta (cheie_secreta.txt), Width-ul si Height-ul imaginii. Aceasta functie
 creeaza 2*W*H-1 numere aleatoare care vor fi folosite mai tarziu in algoritmul lui Durstenfeld.
 Functia dimensiuni_imagine primeste ca parametrii calea imaginii, si doua numere W si H carora
 le vor fi atribuite Width-ul si Height-ul imaginii respective. Width-ul este al 18 lea octet din header iar
 Heighth-ul este al 22 lea octet din header.
+
 Functia Header_im primeste ca parametru calea imaginii si returneaza un vector de tip unsigned
 char de 54 de octeti, acesta fiind header-ul imaginii.
 Functia incarcare_im primeste ca parametru calea imaginii. Se deschide imaginea, se apeleaza
@@ -18,6 +20,7 @@ functia Header_im care returneaza header-ul imaginii, se deschide o imagine pe n
 imaginea initiala, se scriu cei 54 de octeti din header, iar apoi se trece la continutul imaginii tinandu se
 cont de octetii de padding. La sfarsit se inchid fisierele si se elibereaza memoria vectorilor alocati
 dinamici.
+
 Functia creare_fisier primeste ca parametrii calea imaginii initiale, calea imaginii criptate,
 numerele W si H (Width si Height) si vectorul de tip unsigned char. Aceasta functie este la fel ca cea de
 salvare in memoria externa doar ca lucreaza cu vectorului pixeli, astfel creandu-se imaginea criptata sau 
@@ -32,6 +35,7 @@ aceasta permutare. Cu cel de al doilea while se schimba valoarea pixelilor ca si
 Sv.octet[j], unde j apartine {0,1,2} reprezinta octetul specific din intregul fara semn, la fel si in cazul
 aux_xor.x care retine aleator[W*H]. La final se elibereaza memoria vectorilor si se returneaza vectorul
 pixeli_criptati.
+
 Functia alg_decriptare primeste ca parametrii calea imaginii initiale, calea fisierului unde se afla
 cheia secreta , calea imaginii criptate, numerele W si H (Width si Height) si vectorul pixeli_criptati. Ca si
 in functia de criptare uniunea octeti se va folosi pentru a putea desparti un numar unsigned in octeti si
@@ -45,6 +49,7 @@ din nou folosindu-se uniunea (SV.octeti,aux_xor.octeti), restabilindu-se valoril
 retinandu-se in vectorul pixeli_decriptati1. In cel de al doilea while se permuta pixelii. La final se
 elibereaza memoria vectorilor si se returneaza vectorul pixeli_decriptati2 care contine informatia
 decriptata.
+
 Functia hi_2 primeste ca parametrii calea imaginii, numerele W si H (Width si Height) . Vectorul
 continut preia vectorul returnat de catre functia incarcare_im, f reprezinta valoarea lui (W*H)/256, ca si
 in formula din enuntul proiectului.Primul for reprezinta octetul i=0 > R, i=1> G, i=2>B. Vectorul de
@@ -52,10 +57,12 @@ frecventa se initializeaza mereu cu 0 la inceput, urmand sa retina frecventa val
 se calculeaza conform formulei din enunt chi-patrat. La final se elibereaza zona de memorie alocata
 vectorului continut.
 In main se apeleaza functiile :
+
 incarcare_im,dimensiuni_imagine,salvare_mex_ext,alg_criptare,creare_fisier,alg_
 decriptare si hi_2, la final se elibereaza memoria vectorilor pixeli criptati si pixeli
 decriptati.
 TEMPLATE-MATCHING
+
 Functia img_matrice primeste ca parametrii numele imaginii, numerele W si H (Width si Height).
 Vectorul bidimensional matrice_img este de tip pixel, pixel este o structura care contine 3 octeti, adica
 R,G,B ceea ce inseamna un pixel. Se aloca memorie de dimensiune W*H ,se calculeaza padding-ul si
@@ -63,6 +70,7 @@ incepe sa se citeasca continutul imaginii dupa ce se sare peste cei 54 de octeti
 Functia copie_imagine primeste ca parametrii numele imaginii initiale, numele imaginii noi si
 numerele W si H (Width si Height). Functia face o copie a primei imagini, apelandu-se functia
 img_matrice si Header_im.
+
 Functia Template_matching primeste ca parametrii numele imaginii, numele sablonului,
 numerele W,H (Width-ul si Height-ul imaginii mari),w,h,(width-ul si height-ul sablonului), ps care
 reprezinta pragul, care este de 0.5, un numar NRX care tine cont de cifra corespunzatoare a sablonului, o
@@ -92,11 +100,13 @@ construit, tinandu-se cont de padding. La final se va elibera memoria vectorilor
 Functia sortare primestii ca parametrii vectorul de tip detectii D si numarul nr care reprezinta nr de
 detectii. Functia sorteaza descrescator detectiile in functie de corelatii cu ajutorul functiei
 cmpDescrescator.
+
 Functia colorarev2 primeste ca parametrii numele imaginii, numele imaginii modificate, vectorul
 de tip detectii D, numarul nr care reprezinta numarul detectiilor, numerele w,h,W,H care reprezinta
 width-ul si height-ul imaginii mari si respective sabloanelor, culoarea de tip contur C. In functie se
 apeleaza functia de eliminare a non maximelor. In urmatorul for se coloreaza imaginea cu detectiile
 ramase.
+
 Functia eliminare_non_maxime primeste ca parametrii vectorul de tip detectii D si numarul nr
 ale detectiilor. Functia calculeaza ariile lui D[i] si D[j] si intersectia acestora si dupa suprapunerea. Daca
 suprapunerea este mai mare de 0.2, D[j].ok=1 si devine eliminata.
